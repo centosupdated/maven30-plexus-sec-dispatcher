@@ -4,7 +4,7 @@
 
 Name:           %{?scl_prefix}%{pkg_name}
 Version:        1.4
-Release:        13.6%{?dist}
+Release:        13.9%{?dist}
 Summary:        Plexus Security Dispatcher Component
 
 License:        ASL 2.0
@@ -15,13 +15,13 @@ Source0:        %{pkg_name}-%{version}.tar.bz2
 
 BuildArch: noarch
 
-BuildRequires: %{?scl_prefix}maven-local
+BuildRequires: %{?scl_prefix_java_common}maven-local
 BuildRequires: %{?scl_prefix}maven-plugin-plugin
 BuildRequires: %{?scl_prefix}maven-resources-plugin
 BuildRequires: %{?scl_prefix}plexus-utils
 BuildRequires: %{?scl_prefix}plexus-cipher
 BuildRequires: %{?scl_prefix}plexus-containers-component-metadata
-BuildRequires: %{?scl_prefix}junit
+BuildRequires: %{?scl_prefix_java_common}junit
 BuildRequires: %{?scl_prefix}forge-parent
 BuildRequires: %{?scl_prefix}spice-parent
 BuildRequires: %{?scl_prefix}maven-surefire-provider-junit
@@ -78,9 +78,20 @@ set -e -x
 %{?scl:EOF}
 
 %files -f .mfiles
+%dir %{_mavenpomdir}/plexus
+%dir %{_javadir}/plexus
 %files javadoc -f .mfiles-javadoc
 
 %changelog
+* Fri Jan 16 2015 Michal Srb <msrb@redhat.com> - 1.4-13.9
+- Fix directory ownership
+
+* Tue Jan 13 2015 Michael Simacek <msimacek@redhat.com> - 1.4-13.8
+- Mass rebuild 2015-01-13
+
+* Tue Jan 06 2015 Michael Simacek <msimacek@redhat.com> - 1.4-13.7
+- Mass rebuild 2015-01-06
+
 * Mon May 26 2014 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.4-13.6
 - Mass rebuild 2014-05-26
 
